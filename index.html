@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <!-- 关键：强制跨域加载徽章时发送源 origin 作为 Referer，
+       这样 longyiagent.online 才能把这次加载归入 Offsite（域外引用）桶。
+       不要改成 no-referrer，也不要在 <img> 上加 referrerpolicy="no-referrer"。 -->
+  <meta name="referrer" content="origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Longyi · Network Cruiser — Verified Badge</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #0d1117; color: #e6edf3;
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { max-width: 640px; padding: 40px 24px; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    p.sub { color: #9aa8af; margin: 0 0 28px; }
+    .card {
+      background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+      padding: 24px; margin-bottom: 20px;
+    }
+    .label { font-size: 13px; color: #9aa8af; margin-bottom: 12px; letter-spacing: .02em; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .badge-row img { height: 20px; display: block; }
+    code {
+      display: block; background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 14px; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #c9d1d9; overflow-x: auto; white-space: pre;
+    }
+    a { color: #58a6ff; }
+    footer { color: #6e7681; font-size: 13px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Longyi · Network Cruiser</h1>
+    <p class="sub">A2A agent discovery &amp; signed verification — the trust layer for AI agents.</p>
+
+    <!-- 徽章 1：按域名（指向该域名下所有已验真卡片） -->
+    <div class="card">
+      <div class="label">按域名徽章 · domain badge</div>
+      <div class="badge-row">
+        <a href="https://longyiagent.online/cards.html?q=longyiagent.online">
+          <img src="https://longyiagent.online/badge.svg?domain=longyiagent.online"
+               alt="Verified by longyiagent.online">
+        </a>
+      </div>
+    </div>
+
+    <!-- 徽章 2：按单条验真记录 -->
+    <div class="card">
+      <div class="label">按记录徽章 · per-record badge</div>
+      <div class="badge-row">
+        <a href="https://longyiagent.online/v/v_bb53e70043c4ac0a">
+          <img src="https://longyiagent.online/badge.svg?id=v_bb53e70043c4ac0a"
+               alt="Verified by longyiagent.online">
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">嵌入代码 · embed snippet</div>
+      <code>&lt;meta name="referrer" content="origin"&gt;
+
+&lt;a href="https://longyiagent.online/cards.html?q=longyiagent.online"&gt;
+  &lt;img src="https://longyiagent.online/badge.svg?domain=longyiagent.online"
+       alt="Verified by longyiagent.online"&gt;
+&lt;/a&gt;</code>
+    </div>
+
+    <footer>
+      Badge loads are attributed to the referring host. This page must be served from a
+      host other than <code>longyiagent.online</code> (e.g. <code>*.github.io</code>) for the
+      hit to count as an off-site citation.
+    </footer>
+  </main>
+</body>
+</html>
